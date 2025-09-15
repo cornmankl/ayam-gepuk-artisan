@@ -36,12 +36,13 @@ logger = logging.getLogger(__name__)
 async def startup_event():
     """Initialize the orchestrator on startup"""
     global orchestrator
-    try:
-        orchestrator = Orchestrator()
-        await orchestrator.initialize()
-        logger.info("Orchestra web interface started")
-    except Exception as e:
-        logger.error(f"Failed to initialize orchestra: {e}")
+    if orchestrator is None:
+        try:
+            orchestrator = Orchestrator()
+            await orchestrator.initialize()
+            logger.info("Orchestra web interface started")
+        except Exception as e:
+            logger.error(f"Failed to initialize orchestra: {e}")
 
 @app.on_event("shutdown")
 async def shutdown_event():

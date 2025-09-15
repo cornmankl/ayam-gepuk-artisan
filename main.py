@@ -47,6 +47,9 @@ async def main():
             logger.info("Starting web interface...")
             import uvicorn
             from orchestra.web.app import app
+            # Store orchestrator globally for web app
+            import orchestra.web.app as web_app
+            web_app.orchestrator = orchestrator
             uvicorn.run(app, host="0.0.0.0", port=8000)
             
         elif args.interactive:
