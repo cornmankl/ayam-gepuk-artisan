@@ -1,0 +1,108 @@
+# AI Orchestra Configuration
+orchestra:
+  name: "Advanced AI Agent Orchestra"
+  version: "2.0.0"
+  max_concurrent_agents: 5
+  timeout: 300
+  retry_attempts: 3
+
+# AI Models Configuration
+models:
+  # Free/Community Models
+  qwen:
+    enabled: true
+    provider: "huggingface"
+    model_name: "Qwen/Qwen2.5-72B-Instruct"
+    api_base: "https://api-inference.huggingface.co/models"
+    free_tier: true
+    rate_limit: 100  # requests per hour
+    
+  deepseek_r1:
+    enabled: true
+    provider: "deepseek"
+    model_name: "deepseek-r1"
+    api_base: "https://api.deepseek.com/v1"
+    free_tier: true
+    rate_limit: 200
+    
+  # Local Models
+  local_llama:
+    enabled: true
+    provider: "local"
+    model_name: "llama-3.2-1b"
+    model_path: "./models/llama-3.2-1b"
+    device: "cpu"
+    
+  # Free API Services
+  groq_llama:
+    enabled: true
+    provider: "groq"
+    model_name: "llama3-8b-8192"
+    api_base: "https://api.groq.com/openai/v1"
+    free_tier: true
+    rate_limit: 100
+    
+  openrouter_free:
+    enabled: true
+    provider: "openrouter"
+    model_name: "meta-llama/llama-3.1-8b-instruct:free"
+    api_base: "https://openrouter.ai/api/v1"
+    free_tier: true
+    
+# Agent Types
+agents:
+  orchestrator:
+    model: "qwen"
+    role: "Main coordination and task distribution"
+    max_tokens: 4096
+    temperature: 0.7
+    
+  specialist:
+    model: "deepseek_r1"
+    role: "Domain-specific expertise"
+    max_tokens: 2048
+    temperature: 0.5
+    
+  analyst:
+    model: "groq_llama"
+    role: "Data analysis and insights"
+    max_tokens: 2048
+    temperature: 0.3
+    
+  creative:
+    model: "local_llama"
+    role: "Creative content generation"
+    max_tokens: 1024
+    temperature: 0.9
+
+# Free API Key Sources
+api_sources:
+  community_keys:
+    enabled: true
+    rotation_interval: 3600  # 1 hour
+    sources:
+      - "github_community_keys"
+      - "discord_ai_communities"
+      
+  free_services:
+    huggingface:
+      signup_url: "https://huggingface.co/join"
+      free_limit: "1000 requests/month"
+      
+    groq:
+      signup_url: "https://console.groq.com/keys"
+      free_limit: "100 requests/day"
+      
+    openrouter:
+      signup_url: "https://openrouter.ai/keys"
+      free_limit: "$1 free credit"
+
+# Fallback Strategy
+fallback:
+  strategy: "waterfall"  # waterfall, round_robin, load_balance
+  priority:
+    - "qwen"
+    - "deepseek_r1" 
+    - "groq_llama"
+    - "local_llama"
+    - "openrouter_free"
